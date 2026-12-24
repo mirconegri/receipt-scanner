@@ -25,7 +25,7 @@ export class OcrError extends Error {
  * the device — no image or text is sent anywhere.
  *
  * Requires a custom development build (ML Kit ships native code); it will
- * throw in Expo Go. See README → "Running the OCR build".
+ * throw in Expo Go. See the README's Usage section.
  */
 export async function recognizeText(imageUri: string): Promise<OcrResult> {
   try {
