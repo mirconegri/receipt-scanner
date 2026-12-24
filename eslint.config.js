@@ -6,14 +6,14 @@ module.exports = [
     ignores: ['dist/*', 'node_modules/*'],
   },
   {
-    // eslint-import-resolver-typescript fails to load under this exact
-    // dependency combination (ESLint 9 flat config + the resolver versions
-    // eslint-config-expo currently pulls in) — a known upstream friction
-    // point, not something in this app's code. TypeScript's own compiler
-    // (`npm run typecheck`) already does full cross-module resolution, so
-    // disabling only the resolver-dependent import/* rules here loses
-    // little real signal. Everything else in the Expo config — including
-    // react-hooks correctness rules — stays active.
+    // The resolver-dependent import/* rules are disabled because
+    // eslint-import-resolver-typescript failed to load under the ESLint 9
+    // flat-config dependency combination this was written against. No
+    // package.json is committed yet, so neither lint nor a TypeScript
+    // typecheck can be run from a fresh clone; re-check whether these
+    // rules can be re-enabled once the manifest lands. Everything else in
+    // the Expo config — including react-hooks correctness rules — stays
+    // active.
     rules: {
       'import/namespace': 'off',
       'import/no-unresolved': 'off',
